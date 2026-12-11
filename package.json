@@ -1,0 +1,14 @@
+{
+  "name": "unt-group-finder",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node backend.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "bcrypt": "^6.0.0",
+    "nodemailer": "^7.0.0",
+    "dotenv": "^17.0.0"
+  }
+}

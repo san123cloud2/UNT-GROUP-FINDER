@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNT Group Finder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <section id="login" class="screen active auth">
+    <div class="auth-card">
+      <div class="logo">UNT</div>
+      <div class="subtitle">GROUP FINDER</div>
+      <div class="field">
+        <label>UNT Email</label>
+        <input id="loginEmail" type="email" placeholder="yourname@my.unt.edu">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input id="loginPassword" type="password" placeholder="Password">
+      </div>
+      <button class="primary" onclick="login()">LOG IN</button>
+      <p class="small"><span class="link" onclick="show('forgot')">Forgot password?</span></p>
+      <p class="small">Don't have an account? <span class="link" onclick="show('register')">REGISTER</span></p>
+    </div>
+  </section>
+
+  <section id="forgot" class="screen auth">
+    <div class="auth-card">
+      <button class="back" onclick="show('login')">← Back to Login</button>
+      <div class="logo">UNT</div>
+      <div class="subtitle">RESET PASSWORD</div>
+      <p class="helper">Request a code using your UNT email.</p>
+      <div class="field"><label>UNT Email</label><input id="forgotEmail" type="email" placeholder="yourname@my.unt.edu"></div>
+      <button class="primary" onclick="sendReset()">SEND CODE</button>
+      <div class="field"><label>Code</label><input id="resetCode"></div>
+      <div class="field"><label>New password</label><input id="resetPassword" type="password"></div>
+      <div class="field"><label>Confirm password</label><input id="resetConfirm" type="password"></div>
+      <button class="primary" onclick="resetPassword()">RESET PASSWORD</button>
+      <p class="small">Remembered it? <span class="link" onclick="show('login')">LOG IN</span></p>
+    </div>
+  </section>
+
+  <section id="register" class="screen auth">
+    <div class="auth-card">
+      <button class="back" onclick="show('login')">← Back to Login</button>
+      <div class="logo">UNT</div>
+      <div class="subtitle">CREATE ACCOUNT</div>
+      <div class="field"><label>Your Name</label><input id="regName" placeholder="Your Name"></div>
+      <div class="field"><label>UNT Email</label><input id="regEmail" type="email" placeholder="yourname@my.unt.edu"></div>
+      <div class="field"><label>Create Password</label><input id="regPass" type="password" placeholder="Create Password"></div>
+      <div class="field"><label>Confirm Password</label><input id="regConfirm" type="password" placeholder="Confirm Password"></div>
+      <button class="primary" onclick="register()">REGISTER</button>
+      <p class="small">Already have an account? <span class="link" onclick="show('login')">LOG IN</span></p>
+    </div>
+  </section>
+
+  <section id="home" class="screen">
+    <header class="topbar">
+      <button class="hamburger" onclick="toggleDrawer()">☰</button>
+      <div class="brand">UNT GROUP FINDER</div>
+      <button class="icon-btn" onclick="show('notifications')" aria-label="Notifications">♧<span class="badge" id="notifBadge">0</span></button>
+    </header>
+    <div style="padding-top:18px">
+      <h1>Find a Group</h1>
+      <div class="search">
+        <input id="searchInput"  placeholder="Search courses or hobbies...">
+        <button class="primary" style="width:auto;margin:0" onclick="renderGroups()">Search</button>
+      </div>
+      <select id="filter" class="filter" onchange="renderGroups()">
+        <option value="all">Filter by Category</option>
+        <option value="course">Courses</option>
+        <option value="hobby">Hobbies</option>
+      </select>
+      <button class="primary" onclick="show('create')">CREATE GROUP</button>
+      <div id="groupList"></div>
+    </div>
+  </section>
+
+  <section id="create" class="screen">
+    <button class="back" onclick="show('home')">Back</button>
+    <h1>Create Group</h1>
+    <div class="field"><label>Name</label><input id="groupName"></div>
+    <div class="field"><label>Description</label><textarea id="groupDesc"></textarea></div>
+    <div class="field"><label>Course code (or leave blank)</label><input id="courseCode"></div>
+    <div class="field"><label>Hobby (or leave blank)</label><input id="hobby"></div>
+    <div class="field"><label>Maximum members</label><input id="maxMembers" type="number" min="1" max="30" value="30"></div>
+    <button class="primary" onclick="createGroup()">CREATE</button>
+  </section>
+  <section id="verify" class="screen auth">
+    <div class="auth-card"><h1>Verify Account</h1>
+    <p class="helper">Enter the code sent to your UNT email.</p>
+    <div class="field"><label>Email</label><input id="verifyEmail" type="email"></div>
+    <div class="field"><label>Code</label><input id="verifyCode"></div>
+    <button class="primary" onclick="verifyAccount()">VERIFY</button>
+    <button class="secondary" onclick="resendCode()">RESEND CODE</button>
+    <button class="secondary" onclick="show('login')">BACK TO LOGIN</button></div>
+  </section>
+  <section id="groups" class="screen">
+    <header class="topbar">
+      <button class="hamburger" onclick="toggleDrawer()">☰</button>
+      <div class="brand">GROUPS JOINED</div>
+      <button class="icon-btn" onclick="show('notifications')">♧</button>
+    </header>
+    <div style="padding-top:18px">
+      <h1>Groups Joined</h1>
+      <div id="joinedList"></div>
+    </div>
+  </section>
+
+  <section id="groupsLeft" class="screen">
+    <header class="topbar">
+      <button class="hamburger" onclick="toggleDrawer()">☰</button>
+      <div class="brand">GROUPS LEFT</div>
+      <button class="icon-btn" onclick="show('notifications')">♧</button>
+    </header>
+    <div style="padding-top:18px">
+      <h1>Previously Left Groups</h1>
+      <p class="helper" style="margin-bottom:12px">Groups you were formerly part of. You can rejoin at any time.</p>
+      <div id="leftList"></div>
+    </div>
+  </section>
+      
+
+  <section id="profile" class="screen">
+    <header class="topbar">
+      <button class="hamburger" onclick="toggleDrawer()">☰</button>
+      <div class="brand">ACCOUNT</div>
+    </header>
+    <div style="padding-top:18px">
+      <div class="profile-card">
+        <div id="avatar" class="avatar">◯</div>
+        <input id="photoInput" class="photo-input" type="file" accept="image/*" onchange="previewPhoto()">
+        <p class="helper center">Profile picture (optional, under 500 KB)</p>
+        <div class="field"><label for="profileName">Display Name</label><input id="profileName" placeholder="Your Name"></div>
+        <div id="profileEmail" class="profile-email">yourname@my.unt.edu</div>
+        <div class="field"><label for="profileAbout">About</label><textarea id="profileAbout" rows="2" placeholder="Write a little about yourself."></textarea></div>
+        <div class="field"><label for="profileInterests">Hobbies / Classes</label><textarea id="profileInterests" rows="3" placeholder="Computer Science, Gaming, CSCE 3444..."></textarea></div>
+        <button class="primary" onclick="saveProfile()">SAVE PROFILE</button>
+        <div class="profile-line"><b>GROUPS JOINED</b><div id="profileGroups"></div></div>
+      </div>
+
+      <div class="profile-card account-settings">
+        <h2>Account Verification</h2>
+        <p class="helper">Status: <strong id="verificationStatus">Not verified</strong></p>
+        
+        <p class="helper">Account verification is required before login.</p>
+      </div>
+
+      <div class="profile-card account-settings">
+        <h2>Update Password</h2>
+        <div class="field"><label for="currentPassword">Current Password</label><input id="currentPassword" type="password" autocomplete="current-password" placeholder="Enter current password"></div>
+        <div class="field"><label for="newPassword">New Password</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="Enter new password"></div>
+        <div class="field"><label for="confirmNewPassword">Confirm New Password</label><input id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Confirm new password"></div>
+        <button class="primary" onclick="updatePassword()">UPDATE PASSWORD</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="notifications" class="screen">
+    <header class="topbar">
+      <button class="hamburger" onclick="toggleDrawer()">☰</button>
+      <div class="brand">NOTIFICATIONS</div>
+    </header>
+    <div style="padding-top:18px">
+      <h1>Notifications</h1>
+      <div id="notificationList"></div>
+    </div>
+  </section>
+
+  <div id="drawer" class="drawer" onclick="closeDrawer(event)">
+    <div class="drawer-panel" onclick="event.stopPropagation()">
+      <div class="drawer-head">
+        <div class="drawer-title">MENU</div>
+        <button class="hamburger" onclick="toggleDrawer()">×</button>
+      </div>
+      <button class="menu-item" onclick="navigate('groups')"><span>👥</span>Groups Joined</button>
+      <button class="menu-item" onclick="navigate('groupsLeft')"><span>↩</span>Groups Left</button>
+      <button class="menu-item" onclick="navigate('home')"><span>⌕</span>Find Groups</button>
+      <button class="menu-item" onclick="navigate('profile')"><span>♙</span>Account</button>
+      <button class="menu-item" onclick="logout()"><span>↪</span>Log Out</button>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
